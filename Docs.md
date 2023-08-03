@@ -1,7 +1,38 @@
 ## Store
-### DB Diagram
-
+### DB Schema
 ![DB diagram](https://github.com/noel-ellis/ecommerce_website/blob/main/wiki_images/store_diagram.jpg)
+
+The idea behind the schema is that each product represent a unique shoe model. But each model can have different size/color variations. Thus, we have a Product class that reflects the basic model, and a ProductVariation class that specifies its color and size. This differentiation allows the system to precisely track product availability for each possible color-size permutation.
+
+### ProductListView
+Displays list of all existing product variants
+
+context = 
+- "page_obj": Django page object, ultimately containing a list of ProductVariant objects
+- "sizes": list of all possible sizes
+- "colors": list of Color objects
+- "materials": list of Material objects
+- "categories": list of Category objects
+- "search_query": user's search query
+
+### ProductDetailView
+While Product*List*View simply displays all existing product variants, Product*Detail*View determines to which product the chosen variant is linked to, and then pulls all other variants linked to it together in a single page. It allows the user to quickly find and buy the product they need. 
+Additionally, the view displays which particular variants were added to the wishlist, allowing users to track desired items more easily, and streamlining the shopping experience. 
+
+More specifically, **get**(*request, slug*) method calls the following functions:
+1.  **get_product**(*slug*) returns a Product object, associated with the specified *slug*
+2. **get_wishlist**(*request*) returns a Wishlist object, associated with user's session, passed in *request*
+3. **get_product_variants_data**(*product, wishlist*) returns a dictionary with the detailed data about all the product permutations in the following format:
+product_variants_data = {size: {'color_id': color_id, 'color_code': color_code, 'color_name': color_name, 'in_wishlist': in_wishlist}}
+
+Then, product_variants_data is added to *context*, along with parent Product object, a list of related images, and a list of ProductVariant objects, that are currently promoted. *Context* is then served to the front-end.
+
+The resulting *context* is structured in the following way:
+context =
+- "product": Product object,
+- "images": list of related image urls,
+- "product_variants_data": product_variants_data,
+- "promo": list of ProductVariant objects
 
 ## Cart Class
   ### Methods
