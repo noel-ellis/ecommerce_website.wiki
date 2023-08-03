@@ -34,8 +34,8 @@ context =
 - "product_variants_data": product_variants_data,
 - "promo": list of ProductVariant objects
 
-## Cart Class
-  ### Methods
+## Cart
+  ### Class Methods
   - **add**(*product: ProductVariant, product_qty: int*) returns None
   - **update_qty**(*product: ProductVariant, product_qty: int*) returns None
   - **delete**(*product: ProductVariant*) returns None or 404 (int)
@@ -58,8 +58,8 @@ context =
     - product_size
     - product_availability
 
-## Wishlist Class
-  ### Methods
+## Wishlist
+  ### Class Methods
   - **add**(*product: ProductVariant*) returns None
   - **delete**(*product: ProductVariant*) returns None or 404 (int)
   - **contains**(*product: ProductVariant*) returns Boolean
