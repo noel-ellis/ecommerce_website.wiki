@@ -23,7 +23,7 @@ More specifically, **get**(*request, slug*) method calls the following functions
 1.  **get_product**(*slug*) returns a Product object, associated with the specified *slug*
 2. **get_wishlist**(*request*) returns a Wishlist object, associated with user's session, passed in *request*
 3. **get_product_variants_data**(*product, wishlist*) returns a dictionary with the detailed data about all the product permutations in the following format:
-product_variants_data = {size: {'color_id': color_id, 'color_code': color_code, 'color_name': color_name, 'in_wishlist': in_wishlist}}
+* product_variants_data = {size: {'color_id': color_id, 'color_code': color_code, 'color_name': color_name, 'in_wishlist': in_wishlist}}
 
 Then, product_variants_data is added to *context*, along with parent Product object, a list of related images, and a list of ProductVariant objects, that are currently promoted. *Context* is then served to the front-end.
 
