@@ -1,3 +1,8 @@
+## Store
+### DB Diagram
+
+![DB diagram](https://github.com/noel-ellis/ecommerce_website/blob/main/wiki_images/store_diagram.jpg)
+
 ## Cart Class
   ### Methods
   - **add**(*product: ProductVariant, product_qty: int*) returns None
