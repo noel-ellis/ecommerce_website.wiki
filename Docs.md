@@ -100,12 +100,22 @@ order_history[Order.id] =
     - 'product_slug': Product.slug
 - 'total_price': float
 
-## Payment
+## Payment, Orders
 ### Checkout View
 Returns:
 - 'client_secret': stripe.PaymentIntent.client_secret; created with request.user.id and Cart.count_total_price()
 - 'address_info': list[DeliveryInfo(user=request.user.id)]
 - 'user_info': UserBase(id=request.user.id)
-### Stripe Scripts
-
+### index.js, atteched to checkout.html
+- mounts Stripe card element on an element with id="card-element"
+- displays Stripe card errors in an element with id="card-errors"
+- listens to clicks on the button with id="checkout-submit"
+    - pulls data-id, data-country, data-state, data-address from a chosen input[name="address-radio"] element 
+    - pulls values of '#first-name', '#last-name', '#email', '#phone-number' elements
+    - pulls data-secret from '#checkout-submit' element, which is stripe.PaymentIntent.client_secret passed earlier from the checkout view
+    - sends a POST request to '/orders/new/', passing data-secret, data-id, and CSRF_TOKEN. Creates an order in the db
+    - if successful, sends a request to Stripe API to confirm the payment, passing card element, and the rest of the obtained data
+    - if successful, redirects the user to '/orders/orderplaced/' endpoint, which clears their cart
+### stripe_webhook View
+- if gets a request with an event type 'payment_intent.succeeded', uses payment_confirmation(order_key) to update the related Order object with paid=True. 
 
