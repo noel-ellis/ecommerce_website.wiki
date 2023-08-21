@@ -84,14 +84,14 @@ context =
 Returns:
 - 'user_form': UserUpdateForm(instance=request.user)
 - 'address_form': DeliveryInfoForm()
-- 'address_info': all the DeliveryInfo objects related to the user
+- 'address_info': list[DeliveryInfo(user=request.user.id)]
 - 'order_history': dict, containing all the info related to user's orders
 #### Structure of order_history
 order_history[Order.id] =
-- 'created_at': Order.created_at,
-- 'updated_at': Order.updated_at,
-- 'paid': Order.paid,
-- 'status': Order.status,
+- 'created_at': Order.created_at
+- 'updated_at': Order.updated_at
+- 'paid': Order.paid
+- 'status': Order.status
 - 'delivery_info': {'country': DeliveryInfo.country, 'state': DeliveryInfo.state, 'zip': DeliveryInfo.zip, 'address': DeliveryInfo.address}
 - 'ordered_items': ordered_items_data[ProductVariant.id] =
     - 'price': OrderedItem.price
@@ -99,4 +99,13 @@ order_history[Order.id] =
     - 'product_name': Product.name
     - 'product_slug': Product.slug
 - 'total_price': float
+
+## Payment
+### Checkout View
+Returns:
+- 'client_secret': stripe.PaymentIntent.client_secret; created with request.user.id and Cart.count_total_price()
+- 'address_info': list[DeliveryInfo(user=request.user.id)]
+- 'user_info': UserBase(id=request.user.id)
+### Stripe Scripts
+
 
