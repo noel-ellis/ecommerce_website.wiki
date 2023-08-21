@@ -78,3 +78,25 @@ context =
     - color: ProductVariant.color
     - price: Product.ProductVariant.price
     - image: ProductVariant.image
+
+## Users
+### Settings View
+Returns:
+- 'user_form': UserUpdateForm(instance=request.user)
+- 'address_form': DeliveryInfoForm()
+- 'address_info': all the DeliveryInfo objects related to the user
+- 'order_history': dict, containing all the info related to user's orders
+#### Structure of order_history
+order_history[Order.id] =
+- 'created_at': Order.created_at,
+- 'updated_at': Order.updated_at,
+- 'paid': Order.paid,
+- 'status': Order.status,
+- 'delivery_info': {'country': DeliveryInfo.country, 'state': DeliveryInfo.state, 'zip': DeliveryInfo.zip, 'address': DeliveryInfo.address}
+- 'ordered_items': ordered_items_data[ProductVariant.id] =
+    - 'price': OrderedItem.price
+    - 'quantity': OrderedItem.quantity
+    - 'product_name': Product.name
+    - 'product_slug': Product.slug
+- 'total_price': float
+
