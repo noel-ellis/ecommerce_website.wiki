@@ -1,5 +1,5 @@
 ## DB Schema
-![DB diagram](https://github.com/noel-ellis/ecommerce_website/blob/main/wiki_images/Ecomm_dbdata.png)
+![DB diagram](https://github.com/noel-ellis/ecommerce_website/blob/main/wiki_media/Ecomm_dbdata.png)
 
 ## Store
 The idea behind the schema is that each product represent a unique shoe model. But each model can have different size/color variations. Thus, we have a Product class that reflects the basic model, and a ProductVariation class that specifies its color and size. This differentiation allows the system to precisely track product availability for each possible color-size permutation.
